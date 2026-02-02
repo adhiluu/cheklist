@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist App</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #eef0f4;
+  font-family: 'Inter','Noto Sans Malayalam',sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+body {
+  font-feature-settings: "kern";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+
+.app {
+  width: 150%;
+  max-width: 480px;
+  background: #f9fafb;
+  border-radius: 18px;
+  margin: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(135deg,#4f46e5,#6366f1);
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Team bar */
+.team-bar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+  background:#ffffff;
+  border-bottom:1px solid #e5e7eb;
+}
+
+.team-bar label{
+  font-size:14px;
+  font-weight:500;
+  color:#475569;
+}
+
+.team-bar select{
+  flex:1;
+  padding:10px;
+  border-radius:12px;
+  border:1px solid #c7d2fe;
+  font-size:14px;
+}
+
+/* Dashboard */
+.dashboard {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.stat {
+  flex: 1;
+  background: #f1f5f9;
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+}
+
+.stat h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.stat span {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* Progress */
+.progress-wrap{
+  padding:12px;
+  background:#ffffff;
+  border-bottom:1px solid #e5e7eb;
+}
+
+.progress-wrap small{
+  color:#64748b;
+}
+
+.progress-bar{
+  margin-top:6px;
+  height:10px;
+  background:#e5e7eb;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress-bar div{
+  height:100%;
+  width:0%;
+  background:#22c55e;
+}
+
+/* Input bar */
+.input-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 8px;
+  padding: 12px;
+  background: #eef2ff;
+}
+
+.input-bar input,
+.input-bar button {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #c7d2fe;
+  font-size: 14px;
+}
+
+.input-bar button {
+  background: #22c55e;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.task:hover {
+  transform: translateY(-2px);
+  transition: 0.2s ease;
+}
+
+
+.team-badge {
+  display:inline-block;
+  padding:2px 8px;
+  font-size:12px;
+  border-radius:8px;
+  background:#e0e7ff;
+}
+
+.task-container {
+  display: flex;
+  align-items: stretch;
+}
+
+.task {
+  flex: 1;
+  border-radius: 16px 0 0 16px;
+}
+
+.delete-btn {
+  position: relative;
+  width: 80px;
+  background: #ef4444;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 0 16px 16px 0;
+}
+
+
+
+/* List */
+ul {
+  list-style: none;
+  padding: 12px;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Task */
+.task-wrapper {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.task {
+  background: #ffffff;
+  padding: 12px 14px;
+  border-radius: 16px;
+  display: flex;
+  gap: 12px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+}
+
+.task > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.task span {
+  font-size: 15px;
+  line-height: 1.45;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  color: #111827;
+}
+
+.task {
+  align-items: flex-start;
+}
+
+.task input[type="checkbox"] {
+  margin-top: 3px;
+}
+
+
+.task small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #6b7280;
+}
+
+
+.task input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+
+
+/* Status */
+.task.overdue {
+  border-left: 6px solid #ef4444;
+  background: #fff1f2;
+}
+
+.task.upcoming {
+  border-left: 6px solid #facc15;
+}
+
+.task.done span {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+/* Buttons */
+.task button{
+  background:#e0e7ff;
+  border:none;
+  padding:6px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:12px;
+}
+
+/* Delete */
+.delete-btn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 90px;
+  height: 100%;
+  background: #ef4444;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+}
+
+/* Snackbar */
+.snackbar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111827;
+  color: white;
+  padding: 14px 18px;
+  border-radius: 14px;
+  display: none;
+  gap: 12px;
+}
+
+.snackbar button {
+  background: none;
+  border: none;
+  color: #60a5fa;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.dashboard-wrap {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dashboard-header {
+  display: none;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.dashboard {
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.2s ease;
+}
+
+/* Mobile behavior */
+@media (max-width: 480px) {
+  .dashboard-header {
+    display: flex;
+  }
+
+  .dashboard {
+    max-height: 0;
+    opacity: 0;
+  }
+
+  .dashboard.open {
+    max-height: 300px;
+    opacity: 1;
+  }
+}
+
+/* Desktop */
+@media (min-width: 481px) {
+  .dashboard {
+    max-height: none !important;
+    opacity: 1 !important;
+  }
+}
+
+
+@media(max-width:480px){
+  .input-bar{ grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+
+  body {
+    padding: 0;
+  }
+
+  .app {
+    margin: 0;
+    border-radius: 0;
+    max-width: 100%;
+  }
+
+  .header {
+    font-size: 18px;
+    padding: 16px;
+  }
+
+  .team-bar,
+  .dashboard,
+  .progress-wrap {
+    padding: 10px;
+  }
+
+  .stat h3 {
+    font-size: 16px;
+  }
+
+  .stat span {
+    font-size: 11px;
+  }
+
+  .input-bar {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .input-bar input,
+  .input-bar button {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .task {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .task span {
+    font-size: 14px;
+  }
+
+  .task small {
+    font-size: 11px;
+  }
+
+  .delete-btn {
+    width: 64px;
+    font-size: 12px;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <div class="header">✅ My Checklist</div>
+
+  <!-- Team Selector -->
+  <div class="team-bar">
+    <label>Team</label>
+    <select id="teamSelect" onchange="changeTeam()">
+      <option value="ALL">All Teams</option>
+      <option value="General">General</option>
+      <option value="Media">Media</option>
+      <option value="Logistics">Logistics</option>
+      <option value="Tech">Tech</option>
+      <option value="Volunteers">Volunteers</option>
+    </select>
+  </div>
+
+<!-- Dashboard -->
+<div class="dashboard-wrap">
+  <div class="dashboard-header" onclick="toggleDashboard()">
+    📊 Dashboard
+    <span id="dashArrow">▼</span>
+  </div>
+
+  <div class="dashboard" id="dashboard">
+
+    <div class="stat">
+      <h3 id="pendingCount">0</h3>
+      <span>Pending</span>
+    </div>
+    <div class="stat">
+      <h3 id="completedCount">0</h3>
+      <span>Completed</span>
+    </div>
+    <div class="stat">
+      <h3 id="overdueCount">0</h3>
+      <span>Overdue</span>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <small>Overall Progress</small>
+    <div class="progress-bar">
+      <div id="progressBar"></div>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="input-bar">
+    <input id="taskInput" placeholder="Add new task">
+    <input id="assignedTo" placeholder="Assigned to">
+    <input id="taskTime" type="datetime-local">
+    <button onclick="addTask()">Add</button>
+  </div>
+
+  <ul id="taskList"></ul>
+
+  <div id="snackbar" class="snackbar">
+    <span>Task deleted</span>
+    <button onclick="undoDelete()">UNDO</button>
+  </div>
+
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyBK2XyXFeKUCLDdpeEcyNegtwd-iBFV-44",
+  authDomain: "fast-15e83.firebaseapp.com",
+  projectId: "fast-15e83"
+});
+
+const db = firebase.firestore();
+const tasksRef = db.collection("tasks");
+
+let currentTeam = "ALL";
+let unsubscribe = null;
+let lastDeletedTask = null;
+let undoTimer = null;
+
+function changeTeam(){
+  currentTeam = teamSelect.value;
+  loadTasks();
+  if (window.innerWidth <= 480) {
+  dashboardOpen = false;
+}
+}
+
+let dashboardOpen = false;
+
+function toggleDashboard() {
+  const dash = document.getElementById("dashboard");
+  const arrow = document.getElementById("dashArrow");
+
+  dashboardOpen = !dashboardOpen;
+
+  dash.classList.toggle("open", dashboardOpen);
+  arrow.textContent = dashboardOpen ? "▲" : "▼";
+}
+
+
+
+function loadTasks(){
+  if(unsubscribe) unsubscribe();
+
+  let query = tasksRef;
+  if(currentTeam !== "ALL"){
+    query = query.where("team","in",[currentTeam,null]);
+  }
+
+  unsubscribe = query.onSnapshot(snapshot=>{
+    taskList.innerHTML="";
+    let completed=0, pending=0, overdue=0;
+
+    snapshot.forEach(doc=>{
+      const task={id:doc.id,...doc.data()};
+      renderTask(task);
+
+      if(task.done) completed++;
+      else{
+        pending++;
+        if(task.deadline && new Date(task.deadline)<new Date()) overdue++;
+      }
+    });
+
+    pendingCount.textContent=pending;
+    completedCount.textContent=completed;
+    overdueCount.textContent=overdue;
+
+    const total=completed+pending;
+    progressBar.style.width = total ? (completed/total)*100+"%" : "0%";
+  });
+}
+
+loadTasks();
+
+function renderTask(task){
+  const wrapper=document.createElement("div");
+  wrapper.className="task-wrapper";
+
+  const card=document.createElement("div");
+  card.className="task";
+  if(task.done) card.classList.add("done");
+
+  const cb=document.createElement("input");
+  cb.type="checkbox";
+  cb.checked=task.done;
+  cb.onchange=()=>tasksRef.doc(task.id).update({done:cb.checked});
+
+  const content=document.createElement("div");
+
+  const title=document.createElement("span");
+  title.textContent=task.text;
+  content.appendChild(title);
+
+  if(task.assignedTo){
+    const a=document.createElement("small");
+    a.textContent="👤 "+task.assignedTo;
+    content.appendChild(a);
+  }
+
+  if(task.deadline && new Date(task.deadline)<new Date()){
+  card.classList.add("overdue");
+}
+
+
+  if(task.deadline){
+    const t=document.createElement("small");
+    t.textContent="⏰ "+new Date(task.deadline).toLocaleString();
+    content.appendChild(t);
+  }
+
+  const edit=document.createElement("button");
+  edit.textContent="Edit";
+  edit.onclick=()=>{
+    const text=prompt("Edit task",task.text);
+    if(text!==null){
+      tasksRef.doc(task.id).update({text});
+    }
+  };
+
+  const del=document.createElement("div");
+  del.className="delete-btn";
+  del.textContent="Delete";
+  del.onclick=()=>deleteTask(task);
+
+  card.append(cb,content,edit);
+  const container = document.createElement("div");
+container.className = "task-container";
+
+container.append(card, del);
+wrapper.append(container);
+
+  taskList.appendChild(wrapper);
+}
+
+function addTask(){
+  if(!taskInput.value.trim())return;
+
+  tasksRef.add({
+    text: taskInput.value,
+    team: currentTeam==="ALL" ? "General" : currentTeam,
+    assignedTo: assignedTo.value || "",
+    done: false,
+    deadline: taskTime.value || null,
+    createdAt: new Date()
+  });
+
+  taskInput.value="";
+  assignedTo.value="";
+  taskTime.value="";
+}
+
+function deleteTask(task){
+  lastDeletedTask=task;
+  tasksRef.doc(task.id).delete();
+  snackbar.style.display="flex";
+  clearTimeout(undoTimer);
+  undoTimer=setTimeout(()=>snackbar.style.display="none",5000);
+}
+
+function undoDelete(){
+  if(!lastDeletedTask)return;
+  tasksRef.add(lastDeletedTask);
+  snackbar.style.display="none";
+}
+</script>
+
+</body>
+</html>
